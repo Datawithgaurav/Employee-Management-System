@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Employee</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px #0002;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e293b;
+        }
+
+        .detail {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #334155;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 18px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Employee Details</h2>
+
+    <div class="detail"><span class="label">Employee ID:</span> {{ employee.Id }}</div>
+    <div class="detail"><span class="label">Name:</span> {{ employee.EmployeeName }}</div>
+    <div class="detail"><span class="label">Email:</span> {{ employee.Email }}</div>
+    <div class="detail"><span class="label">Mobile:</span> {{ employee.MobileNumber }}</div>
+    <div class="detail"><span class="label">Department:</span> {{ employee.Department }}</div>
+    <div class="detail"><span class="label">Designation:</span> {{ employee.Designation }}</div>
+    <div class="detail"><span class="label">Joining Date:</span> {{ employee.JoiningDate }}</div>
+    <div class="detail"><span class="label">Address:</span> {{ employee.Address }}</div>
+    <div class="detail"><span class="label">Gender:</span> {{ employee.Gender }}</div>
+    <div class="detail"><span class="label">Salary:</span> ₹{{ employee.Salary }}</div>
+
+    <a href="/employees">Back to Employee List</a>
+
+</div>
+
+</body>
+</html>

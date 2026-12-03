@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Employee</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000015;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .back {
+            display: block;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Add New Employee</h2>
+
+    <form method="POST" action="/add_employee">
+
+        <label>Employee Name</label>
+        <input
+            type="text"
+            name="EmployeeName"
+            placeholder="Enter employee name"
+            pattern="[A-Za-z ]{2,60}"
+            title="Enter a name using 2-60 letters"
+            maxlength="60"
+            required>
+
+        <label>Email Address</label>
+        <input
+            type="email"
+            name="Email"
+            placeholder="Enter email address"
+            maxlength="100"
+            required>
+
+        <label>Mobile Number</label>
+        <input
+            type="tel"
+            name="MobileNumber"
+            placeholder="Enter 10 digit mobile number"
+            pattern="[0-9]{10}"
+            maxlength="10"
+            minlength="10"
+            required>
+
+        <label>Department</label>
+        <select name="Department" required>
+            <option value="">Select Department</option>
+            <option value="Operations">Operations</option>
+            <option value="HR">HR</option>
+            <option value="Finance">Finance</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Sales">Sales</option>
+            <option value="IT">IT</option>
+        </select>
+
+        <label>Designation</label>
+        <input
+            type="text"
+            name="Designation"
+            placeholder="Enter designation"
+            maxlength="100"
+            required>
+
+        <label>Joining Date</label>
+        <input
+            type="date"
+            name="JoiningDate"
+            required>
+
+        <label>Address</label>
+        <input
+            type="text"
+            name="Address"
+            placeholder="Enter address"
+            maxlength="255"
+            required>
+
+        <label>Gender</label>
+        <select name="Gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Monthly Salary (₹)</label>
+        <input
+            type="number"
+            name="Salary"
+            placeholder="Enter monthly salary"
+            min="1"
+            max="100000000"
+            step="0.01"
+            required>
+
+        <button type="submit">Save Employee</button>
+
+    </form>
+
+    <a class="back" href="/dashboard">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

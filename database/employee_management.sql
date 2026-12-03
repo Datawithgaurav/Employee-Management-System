@@ -1,0 +1,41 @@
+
+CREATE DATABASE IF NOT EXISTS employee_management;
+
+USE employee_management;
+
+-- Users Table
+CREATE TABLE IF NOT EXISTS Users (
+    Id INT AUTO_INCREMENT PRIMARY KEY,
+    Username VARCHAR(100) NOT NULL UNIQUE,
+    Email VARCHAR(150) NOT NULL UNIQUE,
+    PasswordHash VARCHAR(255) NOT NULL,
+    Role VARCHAR(30) NOT NULL DEFAULT 'Admin',
+    IsActive BOOLEAN DEFAULT TRUE,
+    CreatedDate DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Employees Table
+CREATE TABLE IF NOT EXISTS Employees (
+    Id INT AUTO_INCREMENT PRIMARY KEY,
+    EmployeeName VARCHAR(150) NOT NULL,
+    Email VARCHAR(150) NOT NULL,
+    MobileNumber VARCHAR(15) NOT NULL,
+    Department VARCHAR(100) NOT NULL,
+    Designation VARCHAR(100) NOT NULL,
+    JoiningDate DATE NOT NULL,
+    Address VARCHAR(255),
+    Gender VARCHAR(20),
+    Salary DECIMAL(12,2),
+    IsActive BOOLEAN DEFAULT TRUE,
+    IsDeleted BOOLEAN DEFAULT FALSE,
+    CreatedDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+    ModifiedDate DATETIME DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Verify Tables
+SHOW TABLES;
+
+DESCRIBE Users;
+
+DESCRIBE Employees;

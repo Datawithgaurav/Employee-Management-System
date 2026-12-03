@@ -1,0 +1,380 @@
+{
+  "info": {
+    "_postman_id": "8e45aa70-3fef-49de-9a18-b943100802cf",
+    "name": "Employee Management System API",
+    "description": "Run Login first. Postman should retain the Flask session cookie for the following requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60699462",
+    "_collection_link": "https://go.postman.co/collection/60699462-8e45aa70-3fef-49de-9a18-b943100802cf?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1. Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is valid JSON\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "pm.test(\"Login successful\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.success).to.eql(true);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"gaurav@gmail.com\",\n  \"password\": \"gaurav\"\n}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/Login",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "Login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. Get All Employees",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is valid JSON\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "pm.test(\"Employee data is returned\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data).to.have.property(\"data\");",
+              "    pm.expect(data.data).to.be.an(\"array\");",
+              "});",
+              "",
+              "pm.test(\"Employee count is correct\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.count).to.eql(data.data.length);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/Employee/GetAllEmployees",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "Employee",
+            "GetAllEmployees"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. Get Employee By ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is valid JSON\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "pm.test(\"Employee details are returned\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data).to.have.property(\"data\");",
+              "    pm.expect(data.data).to.be.an(\"object\");",
+              "});",
+              "",
+              "pm.test(\"Correct employee ID is returned\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.data.Id).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/Employee/GetEmployeeById/4",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "Employee",
+            "GetEmployeeById",
+            "4"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. Add Employee",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Response is valid JSON\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "pm.test(\"Employee added successfully\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.success).to.eql(true);",
+              "    pm.expect(data).to.have.property(\"employee_id\");",
+              "});",
+              "",
+              "pm.test(\"Employee ID is returned\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.employee_id).to.be.a(\"number\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"EmployeeName\": \"Test Employee\",\n  \"Email\": \"unique.test@example.com\",\n  \"MobileNumber\": \"9123456780\",\n  \"Department\": \"IT\",\n  \"Designation\": \"Analyst\",\n  \"JoiningDate\": \"2026-12-03\",\n  \"Address\": \"Gurugram\",\n  \"Gender\": \"Other\",\n  \"Salary\": \"35000\"\n}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/Employee/AddEmployee",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "Employee",
+            "AddEmployee"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. Update Employee",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is valid JSON\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "pm.test(\"Employee updated successfully\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.success).to.eql(true);",
+              "});",
+              "",
+              "pm.test(\"Success message is returned\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.message).to.eql(\"Employee updated successfully.\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"EmployeeName\": \"Test Employee Updated\",\n    \"Email\": \"unique.test.new@example.com\",\n    \"MobileNumber\": \"9123456780\",\n    \"Department\": \"IT\",\n    \"Designation\": \"Senior Analyst\",\n    \"JoiningDate\": \"2026-12-03\",\n    \"Address\": \"Gurugram\",\n    \"Gender\": \"Other\",\n    \"Salary\": \"40000\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/Employee/UpdateEmployee/1",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "Employee",
+            "UpdateEmployee",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "6. Soft Delete Employee",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is valid JSON\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "pm.test(\"Employee soft-deleted successfully\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.success).to.eql(true);",
+              "});",
+              "",
+              "pm.test(\"Success message is returned\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.message).to.eql(\"Employee soft-deleted successfully.\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/Employee/DeleteEmployee/4",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "Employee",
+            "DeleteEmployee",
+            "4"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000"
+    },
+    {
+      "key": "employee_id",
+      "value": "1"
+    },
+    {
+      "key": "login_email",
+      "value": ""
+    },
+    {
+      "key": "login_password",
+      "value": ""
+    }
+  ]
+}

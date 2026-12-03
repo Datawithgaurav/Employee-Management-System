@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Deleted Employees</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        button {
+            background: #16a34a;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Deleted Employees</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Designation</th>
+        <th>Salary</th>
+        <th>Action</th>
+    </tr>
+
+    {% for employee in employees %}
+    <tr>
+        <td>{{ employee.Id }}</td>
+        <td>{{ employee.EmployeeName }}</td>
+        <td>{{ employee.Email }}</td>
+        <td>{{ employee.Department }}</td>
+        <td>{{ employee.Designation }}</td>
+        <td>{{ employee.Salary }}</td>
+
+        <td>
+            <form method="POST"
+                  action="/restore_employee/{{ employee.Id }}"
+                  onsubmit="return confirm('Restore this employee?');">
+
+                <button type="submit">Restore</button>
+
+            </form>
+        </td>
+    </tr>
+
+    {% else %}
+    <tr>
+        <td colspan="7">No Deleted Employees Found</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<a href="/employees">Back to Employee List</a>
+<br>
+<a href="/dashboard">Back to Dashboard</a>
+
+</body>
+</html>

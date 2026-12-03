@@ -1,0 +1,44 @@
+
+-- Employee Management System Database
+-- MySQL 8.0+
+
+CREATE DATABASE IF NOT EXISTS employee_management;
+
+USE employee_management;
+
+-- 1. Users Table
+CREATE TABLE IF NOT EXISTS Users (
+    Id INT AUTO_INCREMENT PRIMARY KEY,
+    Username VARCHAR(100) NOT NULL UNIQUE,
+    Email VARCHAR(150) NOT NULL UNIQUE,
+    PasswordHash VARCHAR(255) NOT NULL,
+    IsActive TINYINT(1) DEFAULT 1,
+    CreatedDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+    Role VARCHAR(30) NOT NULL DEFAULT 'Admin'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 2. Employees Table
+CREATE TABLE IF NOT EXISTS Employees (
+    Id INT AUTO_INCREMENT PRIMARY KEY,
+    EmployeeName VARCHAR(150) NOT NULL,
+    Email VARCHAR(150) NOT NULL,
+    MobileNumber VARCHAR(15) NOT NULL,
+    Department VARCHAR(100) NOT NULL,
+    Designation VARCHAR(100) NOT NULL,
+    JoiningDate DATE NOT NULL,
+    Address VARCHAR(255) DEFAULT NULL,
+    Gender VARCHAR(20) DEFAULT NULL,
+    Salary DECIMAL(12,2) DEFAULT NULL,
+    IsActive TINYINT(1) DEFAULT 1,
+    IsDeleted TINYINT(1) DEFAULT 0,
+    CreatedDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+    ModifiedDate DATETIME DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 3. Verify Database and Tables
+SHOW TABLES;
+
+DESCRIBE Users;
+
+DESCRIBE Employees;
